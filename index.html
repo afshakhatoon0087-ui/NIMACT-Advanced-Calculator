@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIMACT Advanced Calculator</title>
+<style>
+:root{--bg:#0b1220;--panel:#111d30;--panel2:#17263d;--gold:#d6ad55;--text:#eef3fa;--muted:#9eacc0;--line:#2a3b55}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#08101d,#101e31);color:var(--text);font:15px Arial,sans-serif}
+header{padding:22px 5vw;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:bold}
+h1{font-size:22px;margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1200px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:220px 1fr;gap:20px}
+nav,.work{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;padding:12px;border-radius:9px;cursor:pointer;margin:3px 0}
+nav button.active,nav button:hover{background:var(--panel2);color:var(--gold)}
+.work h2{margin:4px 0 18px;color:var(--gold)}.panel{display:none}.panel.active{display:block}
+label{display:block;color:var(--muted);margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#091525;color:var(--text);font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button.run{background:var(--gold);color:#111827;font-weight:bold;border:0;padding:12px 18px;border-radius:8px;margin-top:16px;cursor:pointer}
+.output{white-space:pre-wrap;background:#081321;border:1px solid var(--line);border-radius:9px;padding:14px;margin-top:16px;min-height:54px;color:#d9e5f4;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.row{grid-template-columns:1fr}h1{font-size:19px}}
+</style></head>
+<body>
+<header><div class="logo">N</div><div><h1>NIMACT Advanced Calculator</h1><p>LEARN • PRACTICE • GROW &nbsp; | &nbsp; Web Edition</p></div></header>
+<main>
+<nav id="nav">
+<button class="active" data-tab="calc">Scientific Calculator</button>
+<button data-tab="algebra">Algebra & Calculus</button>
+<button data-tab="matrix">Matrix</button>
+<button data-tab="stats">Statistics</button>
+<button data-tab="convert">Unit Converter</button>
+<button data-tab="programmer">Programmer</button>
+<button data-tab="dates">Date & Age</button>
+<button data-tab="finance">Finance</button>
+<button data-tab="graph">Graph</button>
+</nav>
+<section class="work">
+<div class="panel active" id="calc"><h2>Scientific Calculator</h2>
+<label>Expression</label><input id="expression" placeholder="Example: sin(30)+sqrt(25)+2^3">
+<div class="row"><div><label>Angle mode</label><select id="angle"><option>DEG</option><option>RAD</option></select></div><div><label>Complex mode</label><select id="complex"><option value="false">Off</option><option value="true">On</option></select></div></div>
+<button class="run" onclick="send('calculator',{expression:v('expression'),angle:v('angle'),complex_mode:v('complex')==='true'})">Calculate</button><div class="output" id="calc-out">Your answer will appear here.</div></div>
+
+<div class="panel" id="algebra"><h2>Algebra & Calculus</h2>
+<label>Expression / Equation</label><textarea id="alg-expr" placeholder="x^2 - 5*x + 6 = 0"></textarea>
+<div class="row"><div><label>Operation</label><select id="alg-op"><option value="solve">Solve</option><option value="differentiate">Differentiate</option><option value="integrate">Integrate</option><option value="definite_integral">Definite integral</option><option value="limit">Limit</option><option value="simplify">Simplify</option><option value="expand">Expand</option><option value="factor">Factor</option></select></div><div><label>Variable</label><input id="alg-var" value="x"></div></div>
+<div class="row"><div><label>Order / Lower limit / Point</label><input id="alg-a" value="1"></div><div><label>Upper limit (definite integral)</label><input id="alg-b" value="2"></div></div>
+<button class="run" onclick="send('algebra',{expression:v('alg-expr'),operation:v('alg-op'),variable:v('alg-var'),order:v('alg-a'),a:v('alg-a'),b:v('alg-b'),point:v('alg-a')})">Run</button><div class="output" id="algebra-out"></div></div>
+
+<div class="panel" id="matrix"><h2>Matrix Calculator</h2><div class="row"><div><label>Operation</label><select id="mat-op"><option value="det">Determinant</option><option value="inv">Inverse</option><option value="T">Transpose</option><option value="rank">Rank</option><option value="eig">Eigenvalues</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="solve">Solve Ax=b</option><option value="pow">Power</option></select></div><div><label>Matrix A (one row per line)</label><textarea id="mat-a">1,2
+3,4</textarea></div></div>
+<label>Matrix B (when required)</label><textarea id="mat-b">5,6
+7,8</textarea><button class="run" onclick="send('matrix',{operation:v('mat-op'),matrix_a:v('mat-a'),matrix_b:v('mat-b')})">Calculate Matrix</button><div class="output" id="matrix-out"></div></div>
+
+<div class="panel" id="stats"><h2>Statistics</h2><label>Enter numbers (comma or space separated)</label><textarea id="stat-data" placeholder="10, 20, 30, 40, 50"></textarea><button class="run" onclick="send('statistics',{data:v('stat-data')})">Analyze Data</button><div class="output" id="statistics-out"></div></div>
+
+<div class="panel" id="convert"><h2>Unit Converter</h2><div class="row"><div><label>Category</label><select id="cat"><option>Length</option><option>Mass</option><option>Temperature</option><option>Speed</option><option>Area</option><option>Volume</option><option>Time</option><option>Data</option><option>Currency</option></select></div><div><label>Value</label><input id="conv-val" value="100"></div></div>
+<div class="row"><div><label>From unit</label><input id="from-unit" value="m" placeholder="e.g. m"></div><div><label>To unit</label><input id="to-unit" value="km" placeholder="e.g. km"></div></div>
+<p class="note">Use unit names from the selected category. Currency values in this original calculator are sample rates, not live exchange rates.</p><button class="run" onclick="send('convert',{category:v('cat'),value:v('conv-val'),from_unit:v('from-unit'),to_unit:v('to-unit')})">Convert</button><div class="output" id="convert-out"></div></div>
+
+<div class="panel" id="programmer"><h2>Programmer Calculator</h2><div class="row"><div><label>Operation</label><select id="prog-op"><option>AND</option><option>OR</option><option>XOR</option><option>NAND</option><option>NOT</option><option>+</option><option>−</option><option>×</option><option>÷ (int)</option><option>MOD</option><option>&lt;&lt;</option><option>&gt;&gt;</option></select></div><div><label>Bit width (optional)</label><input id="bits" placeholder="e.g. 32"></div></div>
+<div class="row"><div><label>Value A</label><input id="prog-a" value="15"><label>Base A</label><select id="base-a"><option>DEC</option><option>HEX</option><option>BIN</option><option>OCT</option></select></div><div><label>Value B</label><input id="prog-b" value="3"><label>Base B</label><select id="base-b"><option>DEC</option><option>HEX</option><option>BIN</option><option>OCT</option></select></div></div>
+<button class="run" onclick="send('programmer',{operation:v('prog-op'),a:v('prog-a'),b:v('prog-b'),base_a:v('base-a'),base_b:v('base-b'),bits:v('bits')})">Calculate</button><div class="output" id="programmer-out"></div></div>
+
+<div class="panel" id="dates"><h2>Date & Age Calculator</h2><div class="row"><div><label>Operation</label><select id="date-op"><option value="difference">Date difference</option><option value="age">Age</option></select></div><div><label>First date / Date of birth</label><input id="date-a" type="date"></div></div>
+<label>Second date / Calculate age on</label><input id="date-b" type="date"><button class="run" onclick="send('dates',{operation:v('date-op'),date_a:v('date-a'),date_b:v('date-b'),dob:v('date-a'),on_date:v('date-b')})">Calculate Dates</button><div class="output" id="dates-out"></div></div>
+
+<div class="panel" id="finance"><h2>Finance Calculator</h2><div class="row"><div><label>Operation</label><select id="fin-op"><option value="emi">EMI</option><option value="sip">SIP</option><option value="gst">GST</option><option value="interest">Interest</option></select></div><div><label>Principal / Amount / Monthly SIP</label><input id="fin-p" value="500000"></div></div>
+<div class="row"><div><label>Annual rate (%)</label><input id="fin-rate" value="8.5"></div><div><label>Months / Years / Frequency</label><input id="fin-term" value="60"></div></div>
+<label>GST inclusive? (GST operation only)</label><select id="gst-inc"><option value="false">No</option><option value="true">Yes</option></select>
+<button class="run" onclick="financeRun()">Calculate Finance</button><div class="output" id="finance-out"></div><p class="note">SIP return is an estimate, not a guaranteed return. Currency converter rates are sample values.</p></div>
+
+<div class="panel" id="graph"><h2>Function Graph</h2><label>Function of x</label><input id="graph-expr" value="sin(x)"><div class="row"><div><label>X minimum</label><input id="xmin" value="-10"></div><div><label>X maximum</label><input id="xmax" value="10"></div></div>
+<button class="run" onclick="graphRun()">Plot Graph</button><canvas id="graph-canvas" height="260" style="width:100%;margin-top:20px"></canvas><div class="output" id="graph-out"></div><p class="note">Graph display uses Chart.js from a public CDN; internet connection is needed for the chart library.</p></div>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const v=id=>document.getElementById(id).value;
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+async function send(action,extra){const out=document.getElementById(action==='calculator'?'calc-out':action==='statistics'?'statistics-out':action==='algebra'?'algebra-out':action==='matrix'?'matrix-out':action==='convert'?'convert-out':action==='programmer'?'programmer-out':action==='dates'?'dates-out':'finance-out');out.textContent='Calculating...';try{const r=await fetch('/api/calculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});const j=await r.json();out.textContent=j.ok?j.result:j.error}catch(e){out.textContent='Error: '+e}}
+function financeRun(){const op=v('fin-op'),p=v('fin-p'),rate=v('fin-rate'),term=v('fin-term');let d={operation:op,principal:p,monthly:p,amount:p,rate,years:term,months:term,frequency:term,inclusive:v('gst-inc')==='true'};send('finance',d)}
+let graphChart;
+async function graphRun(){const out=document.getElementById('graph-out');out.textContent='Plotting...';try{let r=await fetch('/api/calculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'graph',expression:v('graph-expr'),xmin:v('xmin'),xmax:v('xmax')})});let j=await r.json();if(!j.ok)throw Error(j.error);if(graphChart)graphChart.destroy();graphChart=new Chart(document.getElementById('graph-canvas'),{type:'line',data:{datasets:[{label:v('graph-expr'),data:j.points,parsing:false,borderColor:'#d6ad55',pointRadius:0,spanGaps:false}]},options:{responsive:true,scales:{x:{type:'linear',title:{display:true,text:'x',color:'#eee'},ticks:{color:'#ddd'}},y:{ticks:{color:'#ddd'}}},plugins:{legend:{labels:{color:'#eee'}}}}});out.textContent='Graph ready.'}catch(e){out.textContent='Error: '+e}}
+</script></body></html>
